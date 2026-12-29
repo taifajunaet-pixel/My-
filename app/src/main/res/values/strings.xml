@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personal AI Agent</string>
+    <string name="accessibility_service_label">Personal AI Screen Controller</string>
+    <string name="accessibility_service_description">Allows your local AI Assistant (Gemini/ChatGPT) to read screen content, tap buttons, type text, scroll, open apps, and run scheduled personal automations.</string>
+</resources>

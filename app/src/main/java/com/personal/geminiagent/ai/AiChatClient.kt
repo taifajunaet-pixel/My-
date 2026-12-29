@@ -117,7 +117,7 @@ class AiChatClient(private val store: LocalStore) {
 
             val actionJson = extractActionJson(raw)
             val cleanReply = raw
-                .replace(Regex("```action[\s\S]*?```"), "")
+                .replace(Regex("""```action[\s\S]*?```"""), "")
                 .trim()
                 .ifBlank { if (actionJson != null) "ঠিক আছে, কাজটি করছি..." else raw }
 
@@ -224,7 +224,7 @@ class AiChatClient(private val store: LocalStore) {
     }
 
     private fun extractActionJson(text: String): JSONObject? {
-        val match = Regex("```action\s*([\s\S]*?)\s*```").find(text) ?: return null
+        val match = Regex("""```action\s*([\s\S]*?)\s*```""").find(text) ?: return null
         return try {
             JSONObject(match.groupValues[1].trim())
         } catch (_: Exception) {
